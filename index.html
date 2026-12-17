@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Чжан Лунцян">
+<title>Попали в сети: какие цифровые предпочтения белорусов? — презентация</title>
+<style>
+  :root{
+    --bg:#0e1a2b;
+    --bg2:#15263d;
+    --paper:#f4efe2;
+    --gold:#e2b33c;
+    --red:#e2593f;
+    --teal:#57b8a6;
+    --muted:#9fb0c6;
+    --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--paper);
+    font-family:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;
+    overflow:hidden;
+  }
+  .deck{position:fixed;inset:0}
+  .slide{
+    position:absolute;inset:0;padding:5.2vh 6.5vw 6vh;
+    display:flex;flex-direction:column;justify-content:center;
+    opacity:0;transform:translateX(40px);transition:opacity .45s ease, transform .45s ease;
+    pointer-events:none;
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgba(226,179,60,.13), transparent 55%),
+      radial-gradient(50% 70% at 0% 100%, rgba(87,184,166,.12), transparent 55%),
+      linear-gradient(150deg,var(--bg) 0%,var(--bg2) 100%);
+  }
+  .slide.active{opacity:1;transform:none;pointer-events:auto}
+  .k{font-size:clamp(11px,1.05vw,15px);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:2.2vh}
+  h1{font-size:clamp(34px,5.4vw,86px);line-height:1.03;margin:0 0 2.2vh;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(26px,3.4vw,56px);line-height:1.08;margin:0 0 3vh;font-weight:800;letter-spacing:-.015em}
+  p.sub{font-size:clamp(15px,1.55vw,24px);line-height:1.45;color:#cfd8e4;max-width:60em;margin:0}
+  .accent{color:var(--gold)}
+  .accent2{color:var(--teal)}
+  .red{color:var(--red)}
+  .num{font-size:clamp(52px,7.5vw,140px);font-weight:800;line-height:.92;letter-spacing:-.03em}
+  .num small{font-size:.34em;font-weight:700;letter-spacing:0}
+  .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:3.5vh;font-size:clamp(10px,.9vw,13px);color:var(--muted);letter-spacing:.08em}
+  .slide.active .hint{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+  /* title slide */
+  .cover{justify-content:flex-end}
+  .cover .big-rule{width:120px;height:6px;background:var(--gold);margin-bottom:3vh}
+  .cover .by{margin-top:4vh;font-size:clamp(15px,1.5vw,22px);color:#e8e2d2}
+  .cover .by b{color:#fff}
+  .cover .src{font-size:clamp(12px,1.2vw,17px);color:var(--muted);margin-top:1vh}
+  .cover-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .cover-bg span{position:absolute;border-radius:50%;filter:blur(6px);opacity:.5}
+  .c1{width:46vw;height:46vw;right:-10vw;top:-14vw;background:radial-gradient(circle,#e2b33c55,transparent 68%)}
+  .c2{width:38vw;height:38vw;left:-10vw;bottom:-16vw;background:radial-gradient(circle,#57b8a655,transparent 68%)}
+
+  /* grids and cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.2vw;margin-top:1vh}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:1vh}
+  .card{border:1px solid var(--line);border-radius:18px;padding:2.4vh 1.6vw;background:rgba(255,255,255,.035)}
+  .card .lab{font-size:clamp(11px,1vw,14px);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.8vh}
+  .card .val{font-size:clamp(30px,3.9vw,64px);font-weight:800;line-height:1}
+  .card .note{font-size:clamp(12px,1.15vw,17px);color:#b9c5d4;margin-top:.9vh;line-height:1.3}
+  .card.wide{grid-column:span 2}
+
+  /* bar chart */
+  .bars{margin-top:1vh}
+  .bar-row{display:grid;grid-template-columns:12em 1fr 6.5em;align-items:center;gap:1.2vw;margin-bottom:1.5vh}
+  .bar-row .name{font-size:clamp(14px,1.5vw,23px);font-weight:700}
+  .bar-track{height:clamp(20px,3vh,42px);background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;width:0;border-radius:999px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .slide.active .bar-fill{width:var(--w)}
+  .bar-row .val{font-size:clamp(14px,1.5vw,23px);font-weight:800;text-align:right;color:var(--gold)}
+  .bar-row:nth-child(1) .bar-fill{background:linear-gradient(90deg,#e2b33c,#f3d37a)}
+  .bar-row:nth-child(2) .bar-fill{background:linear-gradient(90deg,#e2593f,#f08a70)}
+  .bar-row:nth-child(3) .bar-fill{background:linear-gradient(90deg,#57b8a6,#8dd8c9)}
+  .bar-row:nth-child(4) .bar-fill{background:linear-gradient(90deg,#7a9cc6,#a9c2e0)}
+  .bar-row:nth-child(5) .bar-fill{background:linear-gradient(90deg,#9b7fc4,#c1ace0)}
+  .bar-row:nth-child(6) .bar-fill{background:linear-gradient(90deg,#8a94a6,#b5bece)}
+
+  /* gender */
+  .gender{display:flex;height:clamp(46px,8vh,88px);border-radius:16px;overflow:hidden;margin-top:2vh}
+  .gender div{display:flex;align-items:center;justify-content:center;font-size:clamp(14px,1.5vw,24px);font-weight:800}
+  .g-m{width:54.7%;background:linear-gradient(90deg,#2f6fb3,#6ea9dc);color:#fff}
+  .g-w{width:45.3%;background:linear-gradient(90deg,#d35f8e,#ef9ab9);color:#fff}
+  .gender-legend{display:flex;justify-content:space-between;margin-top:1.4vh;font-size:clamp(12px,1.2vw,18px);color:#bdc8d6}
+
+  ul.bullets{margin:0;padding-left:1.3em}
+  ul.bullets li{font-size:clamp(15px,1.55vw,24px);line-height:1.35;margin-bottom:1.5vh}
+  ul.bullets li::marker{color:var(--gold)}
+
+  .takeaway{margin-top:1vh;border-left:5px solid var(--gold);padding:.8vh 0 .8vh 1.3vw;font-size:clamp(15px,1.55vw,24px);color:#e8e2d2}
+
+  /* chrome */
+  .topbar{position:fixed;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);z-index:20;pointer-events:none}
+  .dots{display:flex;gap:8px;pointer-events:auto}
+  .dots button{width:10px;height:10px;border-radius:50%;border:none;background:rgba(255,255,255,.22);cursor:pointer;padding:0}
+  .dots button.on{background:var(--gold);transform:scale(1.25)}
+  .counter{position:fixed;left:3vw;bottom:3.2vh;font-size:13px;letter-spacing:.14em;color:var(--muted);z-index:20}
+  .counter b{color:var(--paper)}
+  .nav{position:fixed;right:3vw;bottom:3vh;display:flex;gap:10px;z-index:30}
+  .nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--paper);font-size:18px;cursor:pointer;transition:.2s}
+  .nav button:hover{background:rgba(255,255,255,.15)}
+  a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(226,179,60,.35)}
+  .src-link{font-size:clamp(14px,1.45vw,22px);line-height:1.5;word-break:break-word}
+  .tagrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:2.5vh}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:.5em 1em;font-size:clamp(11px,1.05vw,16px);color:#c8d2df}
+  @media (max-width:820px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    .card.wide{grid-column:auto}
+    .bar-row{grid-template-columns:7em 1fr 4.5em}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide cover active">
+  <div class="cover-bg"><span class="c1"></span><span class="c2"></span></div>
+  <div class="k">Презентация по журналистской статье · Газета «Звязда»</div>
+  <div class="big-rule"></div>
+  <h1>Попали в сети:<br>какие цифровые <span class="accent">предпочтения</span> белорусов?</h1>
+  <p class="sub" style="margin-top:1vh">Сколько людей в Беларуси в интернете, какими соцсетями они пользуются и с какой скоростью загружают страницы — разбираем по статье «Звязды» об отчёте Digital 2026: Belarus.</p>
+  <div class="by"><b>Автор: Чжан Лунцян</b> · практическое задание «Создание мультимедийных презентаций»</div>
+  <div class="hint">→ листайте стрелками</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="k">01 · О чём статья</div>
+  <h2>Отчёт, который показывает страну <span class="accent2">в онлайне</span></h2>
+  <p class="sub">«Звязда» рассказывает о данных отчёта <b>Digital 2026: Belarus</b>, подготовленного международной организацией DataReportal. В статье собраны ключевые цифры: проникновение интернета, число пользователей соцсетей, скорость соединения и самые популярные платформы.</p>
+  <div class="tagrow">
+    <span class="tag">DataReportal · Digital 2026: Belarus</span>
+    <span class="tag">Октябрь 2025</span>
+    <span class="tag">«Звязда»</span>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="k">02 · Интернет</div>
+  <h2>Почти вся страна — в сети</h2>
+  <div class="grid3">
+    <div class="card"><div class="lab">интернет-пользователи</div><div class="val">8,47 <small>млн</small></div></div>
+    <div class="card"><div class="lab">проникновение</div><div class="val accent">94,3%</div></div>
+    <div class="card"><div class="lab">не пользуются интернетом</div><div class="val red">515 <small>тыс.</small></div><div class="note">5,7% населения</div></div>
+  </div>
+  <p class="sub" style="margin-top:3vh">По данным Kepios на октябрь 2025 года: 8,47 млн пользователей — это 94,3% населения Беларуси. За пределами онлайн-пространства остаются 515 тысяч человек (5,7%).</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="k">03 · Скорость</div>
+  <h2>Скорость соединения</h2>
+  <div class="grid2">
+    <div class="card"><div class="lab">средняя скорость мобильного интернета</div><div class="val">18,55 <small>Мбит/с</small></div></div>
+    <div class="card"><div class="lab">медианная скорость фиксированного интернета</div><div class="val accent">80,13 <small>Мбит/с</small></div></div>
+  </div>
+  <p class="sub" style="margin-top:3vh">Статья приводит обе цифры: среднюю скорость загрузки через сотовые сети (18,55 Мбит/с) и медианную скорость фиксированного доступа (80,13 Мбит/с).</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="k">04 · Социальные сети</div>
+  <h2>Соцсети — главный цифровой привычка</h2>
+  <div class="grid2">
+    <div class="card"><div class="lab">активные пользователи соцсетей</div><div class="val">7,64 <small>млн</small></div><div class="note">85% населения Беларуси</div></div>
+    <div class="card"><div class="lab">рост за год</div><div class="val accent">+30,6%</div><div class="note">+1,8 млн пользователей</div></div>
+    <div class="card"><div class="lab">от всех интернет-пользователей</div><div class="val accent2">90,2%</div><div class="note">используют как минимум одну соцсеть</div></div>
+    <div class="card"><div class="lab">к взрослому населению (18+)</div><div class="val">105,6%</div><div class="note">методическая особенность подсчёта</div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="k">05 · Аудитория</div>
+  <h2>Кто в соцсетях</h2>
+  <div class="gender">
+    <div class="g-m">54,7% — мужчины</div>
+    <div class="g-w">45,3% — женщины</div>
+  </div>
+  <div class="gender-legend"><span>Мужчины: 54,7%</span><span>Женщины: 45,3%</span></div>
+  <p class="sub" style="margin-top:3vh">Гендерное распределение пользователей социальных сетей в Беларуси по данным отчёта: 45,3% — женщины, 54,7% — мужчины.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="k">06 · Платформы</div>
+  <h2>Популярные соцсети Беларуси</h2>
+  <div class="bars">
+    <div class="bar-row"><div class="name">TikTok</div><div class="bar-track"><div class="bar-fill" style="--w:100%"></div></div><div class="val">7,64 млн</div></div>
+    <div class="bar-row"><div class="name">Instagram</div><div class="bar-track"><div class="bar-fill" style="--w:51%"></div></div><div class="val">3,90 млн</div></div>
+    <div class="bar-row"><div class="name">LinkedIn</div><div class="bar-track"><div class="bar-fill" style="--w:14.4%"></div></div><div class="val">1,10 млн</div></div>
+    <div class="bar-row"><div class="name">Facebook</div><div class="bar-track"><div class="bar-fill" style="--w:9%"></div></div><div class="val">685 тыс.</div></div>
+    <div class="bar-row"><div class="name">Threads</div><div class="bar-track"><div class="bar-fill" style="--w:7%"></div></div><div class="val">533 тыс.</div></div>
+    <div class="bar-row"><div class="name">X</div><div class="bar-track"><div class="bar-fill" style="--w:2.3%"></div></div><div class="val">176 тыс.</div></div>
+  </div>
+  <p class="sub" style="margin-top:2vh">Число пользователей в возрасте 18 лет и старше. Самой массовой соцсетью в стране остаётся TikTok.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="k">07 · Внимание к деталям</div>
+  <h2>Как читать эти цифры</h2>
+  <ul class="bullets">
+    <li>Данные по платформам взяты из <b>рекламных инструментов</b> самих соцсетей — это оценки, а не перепись.</li>
+    <li>Методика предполагает «дедупликацию» пользователей между платформами, но показатели могут не соответствовать отдельным людям.</li>
+    <li>Число пользователей 18+ (7,64 млн) составляет <b>105,6%</b> от взрослого населения — это особенность подсчёта, а не ошибка.</li>
+    <li>Показатель «85% населения» и «90,2% интернет-пользователей» измеряют разную базу — сравнивать их напрямую нельзя.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="k">08 · Выводы</div>
+  <h2>Что из этого следует</h2>
+  <ul class="bullets">
+    <li><b>Интернет в Беларуси — почти всеобщая среда:</b> 94,3% населения онлайн.</li>
+    <li><b>Соцсети — центральная площадка:</b> 7,64 млн активных пользователей, рост на 30,6% за год.</li>
+    <li><b>TikTok — лидер по охвату</b> (7,64 млн), Instagram — вторая площадка (3,90 млн).</li>
+    <li><b>Ставка Facebook и X — небольшая</b> аудитория: 685 тыс. и 176 тыс. человек.</li>
+  </ul>
+  <div class="takeaway">Для журналиста это означает: аудитория живёт в соцсетях, поэтому медиа обязаны работать с платформами — и внимательно относиться к тому, как считаются цифры.</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="k">Источник</div>
+  <h2>Статья и данные</h2>
+  <p class="src-link">«Попали в сети: какие цифровые предпочтения белорусов?» — газета «Звязда»<br>
+  <a href="https://zviazda.by/ru/news/popali-v-seti-kakie-tsifrovye-predpochteniya-belorusov/" target="_blank" rel="noopener">zviazda.by</a></p>
+  <p class="sub" style="margin-top:3vh">Первоисточник: отчёт <b>Digital 2026: Belarus</b> международной организации DataReportal (данные за октябрь 2025 года, аналитическая обработка Kepios).</p>
+  <p class="sub" style="margin-top:2vh;color:#9fb0c6">Презентация подготовлена для практического задания по курсу «Мультимедийные технологии в СМИ». Автор: Чжан Лунцян.</p>
+</section>
+
+</div>
+
+<div class="topbar">
+  <div>Попали в сети · Звязда</div>
+  <div class="dots" id="dots"></div>
+</div>
+<div class="counter"><b id="cnow">1</b> / <span id="ctot">10</span></div>
+<div class="nav">
+  <button id="prev" aria-label="Назад">←</button>
+  <button id="next" aria-label="Вперёд">→</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var dots = document.getElementById('dots');
+  slides.forEach(function(_, k){
+    var b = document.createElement('button');
+    b.addEventListener('click', function(){ go(k); });
+    dots.appendChild(b);
+  });
+  var dotEls = dots.querySelectorAll('button');
+  document.getElementById('ctot').textContent = slides.length;
+
+  function go(n){
+    if (n < 0) n = 0;
+    if (n > slides.length - 1) n = slides.length - 1;
+    slides[i].classList.remove('active');
+    i = n;
+    slides[i].classList.add('active');
+    for (var k = 0; k < dotEls.length; k++) dotEls[k].classList.toggle('on', k === i);
+    document.getElementById('cnow').textContent = i + 1;
+  }
+  var h0 = location.hash.match(/^#slide-(\d+)$/);
+  if (h0) { go(parseInt(h0[1], 10) - 1); } else { go(0); }
+
+  document.getElementById('next').addEventListener('click', function(){ go(i + 1); });
+  document.getElementById('prev').addEventListener('click', function(){ go(i - 1); });
+
+  document.addEventListener('keydown', function(e){
+    if (['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key) >= 0) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(slides.length - 1); }
+  });
+
+  var x0 = null;
+  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
